@@ -1,0 +1,30 @@
+{
+  "description": "Steam store-screenshot similarity results. In each unique_games*.json file, keys are query app IDs and values give the most similar other game (app_id) with its cosine similarity. Variants correspond to no pooling (unique_games.json), average pooling (.avg) and maximum pooling (.max). frozen_app_ids.txt lists the query app IDs, sorted numerically.",
+  "source_data_snapshot": "April 2019",
+  "generated_by": "https://github.com/woctezuma/download-steam-banners",
+  "generation_code_commit": null,
+  "uniqueness_threshold": null,
+  "notes": "The feature-extraction code version and the similarity threshold used to select unique games were not recorded. See the README Caveat section for how these files were produced.",
+  "files": [
+    {
+      "path": "unique_games.json",
+      "entries": 33489,
+      "sha256": "a41f6bc626e5fae4b1e0c3712ac1e358520ec4484ebce409fd263235da56c326"
+    },
+    {
+      "path": "unique_games.avg.json",
+      "entries": 33489,
+      "sha256": "4846385d660e4bfbb35d0b617f61277990d96b6b8a1c12800bd6f676b182eee1"
+    },
+    {
+      "path": "unique_games.max.json",
+      "entries": 33489,
+      "sha256": "789be7f27398ac5a721ca011c61e6e5b9f37b407533d6a82842e9ac26daecfb4"
+    },
+    {
+      "path": "frozen_app_ids.txt",
+      "entries": 33489,
+      "sha256": "ed222ffe611f4049b8de39a51bb7a5579e19f9ab1790433940aafa61a971c577"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 # Download Steam Screenshots
 
 [![Build status][build-image]][build]
-[![Code coverage][codecov-image]][codecov]
 [![Code Quality][codacy-image]][codacy]
 
 This repository contains Python code to retrieve Steam games with similar store screenshots.
@@ -10,20 +9,29 @@ This repository contains Python code to retrieve Steam games with similar store 
 
 ## Requirements
 
--   Install the latest version of [Python 3.X](https://www.python.org/downloads/). For CNTK, you will need Python 3.6.
--   Install the required packages:
+This repository contains data and documentation only; the feature-extraction code lives in [`download-steam-banners`](https://github.com/woctezuma/download-steam-banners).
+
+To run the data-validation tests locally:
 
 ```bash
-pip install -r requirements.txt
+pip install pytest
+pytest
 ```
 
 ## Data
 
 A data snapshot from April 2019 is available in [`download-steam-screenshots-data/`](https://github.com/woctezuma/download-steam-screenshots-data).
 
+The checked-in files in [`features_for_screenshots/`](features_for_screenshots) are described by [`manifest.json`](features_for_screenshots/manifest.json), which records their SHA-256 hashes and entry counts:
+
+-   `frozen_app_ids.txt`: query app IDs, sorted numerically,
+-   `unique_games.json`, `unique_games.avg.json`, `unique_games.max.json`: for each query app ID, the most similar other game and its cosine similarity, without pooling, with average pooling and with maximum pooling respectively.
+
+The feature-extraction code version and the similarity threshold used to select unique games were not recorded.
+
 Otherwise, you would have to:
 1.   download app details with [`steam-api`](https://github.com/woctezuma/steam-api),
-2.   parse app details to find the sceenshot URL of each game,
+2.   parse app details to find the screenshot URL of each game,
 3.   download the screenshots with [`download_steam_banners.py`](https://github.com/woctezuma/download-steam-banners/blob/master/download_steam_banners.py).
 
 ## Usage
@@ -101,13 +109,6 @@ Results are shown [here](https://github.com/woctezuma/download-steam-screenshots
 
 [build]: <https://github.com/woctezuma/download-steam-screenshots/actions>
 [build-image]: <https://github.com/woctezuma/download-steam-screenshots/workflows/Python package/badge.svg?branch=master>
-
-[pyup]: <https://pyup.io/repos/github/woctezuma/download-steam-screenshots/>
-[dependency-image]: <https://pyup.io/repos/github/woctezuma/download-steam-screenshots/shield.svg>
-[python3-image]: <https://pyup.io/repos/github/woctezuma/download-steam-screenshots/python-3-shield.svg>
-
-[codecov]: <https://codecov.io/gh/woctezuma/download-steam-screenshots>
-[codecov-image]: <https://codecov.io/gh/woctezuma/download-steam-screenshots/branch/master/graph/badge.svg>
 
 [codacy]: <https://www.codacy.com/app/woctezuma/download-steam-screenshots>
 [codacy-image]: <https://api.codacy.com/project/badge/Grade/b6dbd92572f747b68068e904337159cc>
